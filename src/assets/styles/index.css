@@ -1,0 +1,63 @@
+@import url("../fonts/barlow.css");
+@import "tailwindcss";
+@plugin './hero.ts';
+@source '../../../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  font-family: "Barlow", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@theme {
+  --color-primary: #012d3e;
+  --color-secondary: #00acac;
+  --color-tertiary: #0071a9;
+  --color-gray: var(--color-gray-300);
+  --color-accent: #ffc02b;
+  --color-background: #242424;
+  --spacing-social: calc(var(--spacing) * 12);
+  /* --spacing-navbar: calc(var(--spacing) * 36); */
+  --spacing-navbar: calc(var(--spacing) * 12);
+  --spacing-card: calc(var(--spacing) * 36);
+}
+.logo {
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+.filter-turquoise {
+  filter: invert(25%) sepia(89%) saturate(1686%) hue-rotate(177deg)
+    brightness(95%) contrast(101%);
+}
+.filter-black-to-white {
+  filter: invert(100%);
+}
+
+.hero-background {
+  @apply bg-gray-500;
+  @apply bg-[url(../municipalidad.png)] bg-blend-multiply bg-cover bg-center;
+  @apply min-h-70;
+  @apply md:min-h-[calc(100vh-(--spacing(63)))];
+  @apply lg:min-h-[calc(100vh-(--spacing(38)))];
+}
+
+.carousel-arrow {
+  @apply absolute top-1/2 transform -translate-y-1/2 bg-black/50 text-white border-none w-12 h-12 cursor-pointer rounded-full flex items-center justify-center text-2xl;
+}
