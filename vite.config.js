@@ -5,8 +5,8 @@ import tailwindcss from "@tailwindcss/vite";
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  server: {
-    host: true, // Permite exponer el servidor a la red
-    allowedHosts: ["v520of-ip-190-114-33-143.tunnelmole.net"],
-  },
+  // server: {
+  //   host: true, // Permite exponer el servidor a la red
+  //   allowedHosts: ["v520of-ip-190-114-33-143.tunnelmole.net"],
+  // },
 });
