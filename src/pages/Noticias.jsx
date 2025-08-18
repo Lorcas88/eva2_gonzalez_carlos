@@ -43,6 +43,24 @@ const CalendarIcon = () => (
   </svg>
 );
 
+const DeleteIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M3 6h18"></path>
+    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+  </svg>
+);
+
 const Noticias = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Todas");
@@ -289,43 +307,53 @@ const Noticias = () => {
                     key={news.id}
                     className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow"
                   >
-                    {news.images && news.images.length > 0 && (
-                      <div className="h-48 overflow-hidden">
-                        <img
-                          src={news.images[0].src}
-                          alt={news.images[0].alt || news.title}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    )}
-                    <div className="p-6">
-                      <div className="flex items-center text-sm text-secondary mb-2">
-                        <span className="inline-flex items-center">
-                          <CalendarIcon />
-                          {news.date}
-                        </span>
-                        <span className="mx-2">•</span>
-                        <span className="font-medium text-primary">
-                          {news.category}
-                        </span>
-                      </div>
-                      <h2 className="text-xl font-bold text-primary mb-2 line-clamp-2">
-                        {news.title}
-                      </h2>
-                      <p className="text-primary mb-4 line-clamp-3">
-                        {news.excerpt}
-                      </p>
-                      <div className="flex justify-between items-center">
-                        <Link
-                          to={`/noticias/${news.id}`}
-                          className="text-sm font-medium text-accent hover:text-accent/80 transition-colors"
-                        >
-                          Leer más
-                        </Link>
-                        <span className="text-secondary text-xs">
-                          {Math.ceil(news.content.split(" ").length / 200)} min
-                          de lectura
-                        </span>
+                    <div className="relative">
+                      <button
+                        onClick={() => handleDeleteNoticia(news.id)}
+                        className="absolute top-2 right-2 p-2 text-red-500 hover:text-red-700 bg-white/80 rounded-full shadow-md hover:bg-white transition-colors"
+                        title="Eliminar noticia"
+                        aria-label="Eliminar noticia"
+                      >
+                        <DeleteIcon />
+                      </button>
+                      {news.images && news.images.length > 0 && (
+                        <div className="h-48 overflow-hidden z-40">
+                          <img
+                            src={news.images[0].src}
+                            alt={news.images[0].alt || news.title}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      )}
+                      <div className="p-6">
+                        <div className="flex items-center text-sm text-secondary mb-2">
+                          <span className="inline-flex items-center">
+                            <CalendarIcon />
+                            {news.date}
+                          </span>
+                          <span className="mx-2">•</span>
+                          <span className="font-medium text-primary">
+                            {news.category}
+                          </span>
+                        </div>
+                        <h2 className="text-xl font-bold text-primary mb-2 line-clamp-2">
+                          {news.title}
+                        </h2>
+                        <p className="text-primary mb-4 line-clamp-3">
+                          {news.excerpt}
+                        </p>
+                        <div className="flex justify-between items-center">
+                          <Link
+                            to={`/noticias/${news.id}`}
+                            className="text-sm font-medium text-accent hover:text-accent/80 transition-colors"
+                          >
+                            Leer más
+                          </Link>
+                          <span className="text-secondary text-xs">
+                            {Math.ceil(news.content.split(" ").length / 200)}{" "}
+                            min de lectura
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </article>

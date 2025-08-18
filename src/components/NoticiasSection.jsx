@@ -2,7 +2,6 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { newsData } from "../data/noticias";
 import { Card, CardHeader, Image } from "@heroui/react";
-import image from "../assets/images/news/noticia-1/galeria-0.jpg";
 
 export const NoticiasSection = () => {
   const navigate = useNavigate();
